@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* ─── Design tokens ─────────────────────────────────────────────────── */
+:root {
+  --ca-blue:        #1d4ed8;
+  --ca-blue-dark:   #1e3a8a;
+  --ca-green:       #15803d;
+  --ca-purple:      #6d28d9;
+  --ca-teal:        #0e7490;
+  --ca-amber:       #b45309;
+  --ca-red:         #dc2626;
+  --ca-gray:        #374151;
+
+  --ca-bg:          #ffffff;
+  --ca-surface:     #f8fafc;
+  --ca-border:      #cbd5e1;
+  --ca-text:        #0f172a;
+  --ca-text-muted:  #475569;
+
+  --ca-focus:       #2563eb;
+  --ca-radius:      0.5rem;
+}
+
+/* ─── Accesibilidad global ──────────────────────────────────────────── */
+
+/* Foco visible en todos los elementos interactivos */
+:focus-visible {
+  outline: 3px solid var(--ca-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Skip link para lectores de pantalla y navegación por teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0.5rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--ca-blue);
+  color: white;
+  font-weight: 600;
+  border-radius: 0 0 var(--ca-radius) var(--ca-radius);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Modo bajo estímulo (neurodivergentes) ─────────────────────────── */
+[data-low-stimulus="true"] {
+  --ca-bg:         #f5f5f0;
+  --ca-surface:    #eeede8;
+  --ca-blue:       #1a56db;
+  font-size: 1.05rem;
+}
+[data-low-stimulus="true"] .leaflet-pane,
+[data-low-stimulus="true"] .leaflet-tile {
+  filter: saturate(0.6) brightness(1.05);
+}
+[data-low-stimulus="true"] * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ─── Mapa Leaflet ───────────────────────────────────────────────────── */
+.map-container {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  position: relative;
+  z-index: 0;
+}
+
+/* Iconos de marcadores del campus */
+.campus-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.campus-marker:hover {
+  transform: scale(1.15);
+  z-index: 999 !important;
+}
+
+body {
+  background: var(--ca-bg);
+  color: var(--ca-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
