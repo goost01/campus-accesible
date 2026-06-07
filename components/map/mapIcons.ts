@@ -35,12 +35,14 @@ export const NODE_ICON_CONFIG: Record<NodeType, NodeIconConfig> = {
 /**
  * Genera el HTML del ícono para Leaflet DivIcon.
  */
-export function createMarkerHtml(type: NodeType): string {
+export function createMarkerHtml(type: NodeType, highlighted = false): string {
   const config = NODE_ICON_CONFIG[type];
+  const bg = highlighted ? "#f59e0b" : config.color;
+  const ring = highlighted ? "box-shadow:0 0 0 3px #f59e0b,0 0 0 6px rgba(245,158,11,.35);" : "";
   return `
     <div
       class="campus-marker"
-      style="background:${config.color}"
+      style="background:${bg};${ring}"
       role="img"
       aria-label="${config.label}"
     >

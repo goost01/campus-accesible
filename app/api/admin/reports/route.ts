@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import type { Session } from "next-auth";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 
-function requireAdmin(session: Awaited<ReturnType<typeof auth>>) {
+function requireAdmin(session: Session | null) {
   if (!session?.user) return NextResponse.json({ error: "No autenticado." }, { status: 401 });
   if ((session.user as { role?: string }).role !== "ADMIN")
     return NextResponse.json({ error: "Acceso denegado." }, { status: 403 });

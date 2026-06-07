@@ -3,9 +3,10 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 const NAV = [
-  { href: "/admin",          label: "📊 Dashboard"   },
-  { href: "/admin/elevators",label: "🛗 Ascensores"   },
-  { href: "/admin/reports",  label: "⚠️ Reportes"    },
+  { href: "/admin",          label: "📊 Dashboard"    },
+  { href: "/admin/mapa",     label: "🗺️ Editor de mapa" },
+  { href: "/admin/elevators",label: "🛗 Infraestructura" },
+  { href: "/admin/reports",  label: "⚠️ Reportes"     },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
