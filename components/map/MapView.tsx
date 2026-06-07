@@ -41,7 +41,7 @@ export default function MapView({
     import("leaflet").then((L) => {
       if (!containerRef.current || mapRef.current) return;
 
-      const defaultCenter: [number, number] = center ?? [-33.4372, -70.6506];
+      const defaultCenter: [number, number] = center ?? [-33.4664, -70.5978];
 
       const map = L.map(containerRef.current, {
         center: defaultCenter,
